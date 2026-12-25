@@ -67,7 +67,11 @@ new MutationObserver(tint).observe(root, { attributes: true, attributeFilter: ['
 /* ---------- работа без интернета ---------- */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', async () => {
   try {
-    await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const had = !!navigator.serviceWorker.controller, reg = await navigator.serviceWorker.register('sw.js'); let fresh = 0, asked = Date.now();
+    /* приложение с иконки может неделями не перезапускаться: проверяем новую версию при возвращении и открываем её, если никто ничего не пишет */
+    navigator.serviceWorker.addEventListener('controllerchange', () => { fresh = had || fresh; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (fresh && !document.getElementById('dlg').open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.querySelector('#fmom,#flab')) return location.reload(); if (Date.now() - asked > 36e5) { asked = Date.now(); reg.update().catch(() => {}); } });
+    await navigator.serviceWorker.ready;
     /* объёмные рисунки для поворота тяжёлые: докачиваем по одному, когда экран уже открыт */
     if (navigator.connection?.saveData) return; await new Promise(r => setTimeout(r, 6000));
     for (let i = 1; i <= 41; i++) { const u = `img/s${String(i).padStart(2, '0')}.webp`; if (!navigator.onLine) return; if (!(await caches.match(u))) await fetch(u).then(r => r.blob()); }

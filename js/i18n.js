@@ -55,7 +55,7 @@ function low(w, mid) {
   while (i < l.length) { const d = DI.find(x => l.startsWith(x[0], i)); if (l.startsWith('s’h', i)) put('сҳ', 3); else if (d) put(d[1], d[0].length); else if (l[i] === 'e' && i && /[aeiou‘’]/.test(l[i - 1])) put('э', 1); else put(ON[l[i]] ?? l[i], 1); } return r;
 }
 const cyr = s => s.replace(/\{\{(.*?)\}\}|[A-Za-z‘’]*[A-Za-z][A-Za-z‘’]*/g, (w, k) => { if (k !== undefined) return k; const [a, b] = w.split('’'); return KEEP.has(w) ? w : b !== undefined && KEEP.has(a) ? a + '’' + low(b, 1) : word(w); });
-const KEEP = new Set(['NHS', 'Claude', 'PDF', 'JPEG', 'PNG', 'CDC', 'ACOG', 'NICE', 'HSE', 'FDA', 'MSD', 'MHRA', 'MCH', 'MCHC', 'MPV', 'PDW', 'PCT', 'MCV', 'RDW', 'HBsAg', 'anti', 'HCV', 'PAPP', 'IgG', 'IgM', 'SPF', 'B', 'D', 'C', 'A', 'E', 'K', 'T', 'MoM']);
+const KEEP = new Set(['NHS', 'EHD', 'MedlinePlus', 'Mayo', 'Clinic', 'Claude', 'PDF', 'JPEG', 'PNG', 'CDC', 'ACOG', 'NICE', 'HSE', 'FDA', 'MSD', 'MHRA', 'MCH', 'MCHC', 'MPV', 'PDW', 'PCT', 'MCV', 'RDW', 'HBsAg', 'anti', 'HCV', 'PAPP', 'IgG', 'IgM', 'SPF', 'B', 'D', 'C', 'A', 'E', 'K', 'T', 'MoM']);
 /* ---------- перевод ---------- */
 function T(s) { if (L === 'ru' || !DIC || !/[а-яё]/i.test(s)) return s; const c = cache.get(s); if (c !== undefined) return c; const a = s.match(/^\s*/)[0], z = s.match(/\s*$/)[0], [k, v] = norm(s); let r = piece(k, v); if (r === null) { miss.add(k); r = s; } else { r = a + nb(L === 'uzc' ? cyr(r) : r.replace(/\{\{(.*?)\}\}/g, '$1')) + z; } cache.set(s, r); return r; }
 const AT = ['aria-label', 'placeholder', 'title', 'alt'], SKIP = '[translate="no"],.tx2,textarea,script,style';

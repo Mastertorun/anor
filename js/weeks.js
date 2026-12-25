@@ -26,6 +26,7 @@ const SRC = {
     ["тошнота", "https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy"],
     ["питание", "https://www.acog.org/womens-health/faqs/healthy-eating-during-pregnancy"],
     ["давление и преэклампсия", "https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy"]]],
+  ehd:  ["EHD", "Хронология развития до рождения, счёт от зачатия", "https://ehd.org/interactive_timeline_html.php"],
   emb:  ["Учебник эмбриологии", "Moore K., Persaud T., Torchia M. The Developing Human: Clinically Oriented Embryology", ""],
   mod:  ["March of Dimes", "March of Dimes: беременность по неделям", "https://www.marchofdimes.org/pregnancy-week-week"],
   ped:  ["Pediatrics, 2001", "Mennella J. и соавт. Prenatal and postnatal flavor learning by human infants. Pediatrics, 2001", ""],
