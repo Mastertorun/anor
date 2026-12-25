@@ -46,6 +46,9 @@ window.claude = { use: async n => CAP[n] || null };
 let taken = '';
 const SOLO = window.SOLO = {
   app: APP, sheet: null,
+  /* когда напомнить о копии: через две недели после последней (или после первого запуска), «Позже» откладывает на неделю */
+  copyDue: () => { const g = k => localStorage.getItem(k), iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, plus = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); }; try { if (!g('anorFirst')) localStorage.setItem('anorFirst', iso(new Date())); const a = plus(g('anorCopy') || g('anorFirst'), 14), b = g('anorLater') || ''; return b > a ? b : a; } catch { return null; } },
+  later: () => { const d = new Date(); d.setDate(d.getDate() + 7); try { localStorage.setItem('anorLater', `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); } catch {} },
   copyT: () => { const d = localStorage.getItem('anorCopy'); return d ? `Последняя копия: ${d.split('-').reverse().join('.')}` : 'Копии ещё нет.'; },
   async backup(o, today) {
     const ph = Object.fromEntries(await pairs(PH).catch(() => [])), p = 'data/users/me/labs/files/', lb = Object.fromEntries((await pairs(D, p, p + '\uffff').catch(() => [])).map(x => [x[0].slice(p.length), x[1]]));

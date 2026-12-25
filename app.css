@@ -127,6 +127,11 @@ html[lang^=uz] .seg{grid-auto-columns:auto}html[lang^=uz] .seg:has(a:nth-child(4
 .rml li{border-bottom:1px solid var(--line)}.rml .chk{border:0;align-items:start}.rml .chk small{display:block;color:var(--mut);font-size:15px;line-height:1.4;margin-top:3px}.rml .chk b{font-weight:600}.rml .chk input:checked+span{color:inherit;text-decoration:none}.rml .chk>i{color:var(--link);display:grid;place-items:center;width:28px;height:28px}.rml .chk>i svg{width:24px;height:24px}
 .tms{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px 40px}.tms[hidden]{display:none}.tms input{width:auto;min-width:110px;min-height:44px;padding:8px 12px}
 .words .mut.sm{margin-bottom:10px;color:var(--onmut)}
+/* поиск «Можно ли…» */
+.fbar{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 18px;border-radius:28px;background:var(--card);border:2px solid var(--line);color:var(--mut);text-decoration:none;font-size:17px}.fbar .ic{color:var(--link);flex:none}
+.fnl{display:grid}.fnd{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}.fnd:last-child{border:0}.fnd h2{font-size:22px;line-height:1.2}.fnd .s{width:28px;height:28px;border-radius:50%;display:grid;place-items:center}.fnd .s .ic{width:16px;height:16px;stroke-width:2.6}.fnd .fv{font-weight:600;font-size:15px}.lv-red{color:var(--red)}.lv-amber{color:var(--amb)}.lv-green{color:var(--leaf)}#fres2 .al{margin-bottom:10px}
+/* уведомления */
+.dcal{border-top:1px solid var(--line);padding-top:6px}.dcal summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:500;cursor:pointer}
 
 /* подсказка про экран «Домой» */
 #inst{position:fixed;inset:0;z-index:90;background:var(--pom);color:var(--on);overflow:auto;padding:max(28px,env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px))}#inst>div{max-width:440px;margin:0 auto}#inst .mut{color:var(--onmut)}#inst img{border-radius:22px;margin-top:22px}

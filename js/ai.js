@@ -378,7 +378,7 @@ function fit(k) { const size = () => new Blob([JSON.stringify(JSON.stringify(S()
 const askBar = () => '';
 return {
   pic: { canvasOf, cut, blobOf, dataOf }, json: async (p, o = {}) => (await ready()).json(p, { cache: false, modelTier: 'default', ...o }), errT, selfCard: () => flagCard('self'), on: () => ai.st === 'on',
-  routes: { labs: vLabs, 'lab-new': vLabNew, lab: vLab }, tab: { ask: 'tips', labs: 'diary', 'lab-new': 'diary', lab: 'diary' }, actions: A, submit, fit, askBar, flag,
+  routes: { labs: vLabs, 'lab-new': vLabNew, lab: vLab }, tab: { ask: 'tips', labs: 'diary', 'lab-new': 'diary', lab: 'diary' }, actions: A, submit, fit, askBar, flag, flagCard,
   after: r => { typing(); if (r === 'lab') loadPics(); if (r === 'ask') { grow(); } if (r === 'lab-new' && dr?.step === 'text') { /* поле хранит текст само */ } },
   tileT: () => { const r = recs()[0]; if (!r) return 'Впишите цифры и узнайте, что они значат'; const z = LABS.sum(r.it, ctx(r.d)); return `${cap(h.dayW(r.d))}: ${r.it.length ? z.lv === null ? 'сверьте с нормой на бланке' : z.lv ? ['', 'обсудить с врачом', 'позвонить врачу', 'срочно'][z.lv] + (names(z) ? ': ' + names(z) : '') : z.un ? 'что удалось сравнить, в норме' : 'всё в норме' : lc(r.t)}`; },
   sumRows: (f = x => x) => recs().slice(0, 6).map(r => { const z = LABS.sum(r.it, ctx(r.d)), bad = z.rows.filter(x => x.lv >= 1), nn = z.rows.filter(x => x.lv === null), v = nn.slice(0, 6).map(x => `${f(lc(x.n))} ${f(val(x))}`).join(', '); return `${f(dm(r.d))}, ${f(lc(r.t))}: ${r.it.length ? [bad.length ? bad.map(x => `${f(lc(x.n))} ${f(val(x))} (${f(lc(x.s))})`).join(', ') : z.lv === null ? '' : f('без отклонений'), nn.length ? `${f('без оценки')}: ${v}` : ''].filter(Boolean).join('; ') : f('заключение')}`; }),
